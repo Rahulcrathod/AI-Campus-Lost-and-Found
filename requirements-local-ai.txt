@@ -1,0 +1,10 @@
+# Optional dependencies for FREE local pretrained image-text matching (SigLIP 2).
+# Recommended backend: ONNX Runtime (Microsoft-signed, ~412 MB quantized model weights,
+# compatible with Windows 11 Application Control & Python 3.14 on CPU — no GPU required).
+#
+# Install on Windows:
+#   .venv\Scripts\python.exe -m pip install -r requirements-local-ai.txt
+
+onnxruntime>=1.20.0
+tokenizers>=0.20.0
+huggingface-hub>=0.28.0
