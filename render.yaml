@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-campus-lost-and-found
+    runtime: python
+    plan: free
+    region: singapore
+    autoDeploy: true
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # Optional: set OPENAI_API_KEY in the Render dashboard (Environment tab).
+      # Leave unset to run in clearly labeled Offline Heuristic Fallback mode.
+      # Note: Render Free tier has 512 MB RAM, so local SigLIP 2 ONNX is NOT installed
+      # during cloud builds (requires >=1 GB RAM). Run locally for free SigLIP 2 ONNX AI.
